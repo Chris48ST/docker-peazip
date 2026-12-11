@@ -1,11 +1,5 @@
 # docker-peazip
 
-### 解决NAS无图形化解压缩软件方案
-
-### [docker hub地址](https://hub.docker.com/r/1lkei/peazip)
-### [github地址](https://github.com/1lkei/docker-peazip)
-
-## 运行
 ```
 docker run -d \
     --name=peazip \
