@@ -53,8 +53,8 @@ jobs:
           # load: true
           provenance: false
           tags: |
-            1lkei/peazip:${{ env.latest_version }}-amd64
-            1lkei/peazip:latest-amd64
+            lekspi48/peazip:${{ env.latest_version }}-amd64
+            lekspi48/peazip:latest-amd64
           build-args: |
             VERSION=${{ env.latest_version }}
           platforms: linux/amd64
@@ -80,7 +80,7 @@ jobs:
         uses: Noelware/docker-manifest-action@0.4.2
         with:
             inputs: lekspi48/peazip:${{ env.latest_version }}
-            images: lekspi48/peazip:${{ env.latest_version }}-amd64,1lkei/peazip:${{ env.latest_version }}-arm64
+            images: lekspi48/peazip:${{ env.latest_version }}-amd64,lekspi48/peazip:${{ env.latest_version }}-arm64
             push: true
 
       - name: Create and push manifest images latest
@@ -88,7 +88,7 @@ jobs:
         uses: Noelware/docker-manifest-action@0.4.2
         with:
             inputs: lekspi48/peazip:latest
-            images: lekspi48/peazip:latest-amd64,1lkei/peazip:latest-arm64
+            images: lekspi48/peazip:latest-amd64,lekspi48/peazip:latest-arm64
             push: true
 
       - name: Commit updated version
@@ -99,5 +99,5 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add peazip_version
           git commit -m "Update version to $latest_version"
-          git remote set-url origin https://1lkei:${{ secrets.REPO_BOT }}@github.com/Chris48ST/docker-peazip.git
+          git remote set-url origin https://lekspi48:${{ secrets.REPO_BOT }}@github.com/Chris48ST/docker-peazip.git
           git push
