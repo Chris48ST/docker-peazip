@@ -1,49 +1,56 @@
 # docker-peazip
 
-# This a fork, orginal repo is made by 1lkei
+### Solución de software de compresión y descompresión para sistemas NAS sin interfaz gráfica
 
-```
+### [Dirección de Docker Hub](https://hub.docker.com/r/lekspi48/peazip)
+### [Dirección de GitHub](https://github.com/Chris48ST/docker-peazip)
+
+## Ejecución
+```bash
 docker run -d \
     --name=peazip \
     --restart=unless-stopped \
-    --security-opt seccomp=unconfined \ # optional
+    --security-opt seccomp=unconfined \ # opcional
     -p 3000:3000 \
     -p 3001:3001 \
     -v /config:/config \
     -e PUID=1000 \
     -e PGID=1000 \
-    -e TZ=Asia/Shanghai \
+    -e TZ=Europe/Madrid \
     -e CUSTOM_PORT=3000 \
     -e CUSTOM_HTTPS_PORT=3001 \
     -e CUSTOM_USER=user \
     -e PASSWORD=pw \
     -e START_DOCKER=false \
-    -e LC_ALL=zh_CN.UTF-8 \
-    1lkei/peazip:latest
+    -e LC_ALL=es_ES.UTF-8 \
+    lekspi48/peazip:latest
 ```
-http端口(默认值)  
+Puerto HTTP (valor por defecto)  
 `-e CUSTOM_PORT=3000`  
-https端口(默认值)  
+Puerto HTTPS (valor por defecto)  
 `-e CUSTOM_HTTPS_PORT=3001`
 
-登陆账号  
+Usuario de inicio de sesión  
 `-e CUSTOM_USER=user`  
-登陆密码  
+Contraseña de inicio de sesión  
 `-e PASSWORD=pw`  
-**请及时修改账号密码！**
+**¡Por favor, cambia el usuario y la contraseña lo antes posible!**
 
-若遇到无法启动gui等兼容问题，可尝试添加以下选项  
+Si experimentas problemas de compatibilidad (como que la interfaz gráfica no arranque), puedes probar añadiendo la siguiente opción:  
 `--security-opt seccomp=unconfined`
 
-添加以下环境变量启用cn等语言支持  
+Añade las siguientes variables de entorno para habilitar el soporte de idiomas adicionales (como chino/CJK):  
 `-e DOCKER_MODS=linuxserver/mods:universal-package-install`  
 `-e INSTALL_PACKAGES=fonts-noto-cjk`
 
-添加以下环境变量启用硬件加速  
+Añade las siguientes variables de entorno para habilitar la aceleración por hardware:  
 `--device /dev/dri:/dev/dri`  
 `-e DRINODE=/dev/dri/renderD128`
 
-禁用docker in docker  
+Deshabilitar Docker-in-Docker:  
 `-e START_DOCKER=false`
 
-更多选项请前往<https://github.com/linuxserver/docker-baseimage-kasmvnc?tab=readme-ov-file#options>了解
+Para ver más opciones, visita <https://github.com/linuxserver/docker-baseimage-kasmvnc?tab=readme-ov-file#options>
+
+---
+*Créditos: este proyecto es un fork basado en el repositorio original [1lkei/docker-peazip](https://github.com/1lkei/docker-peazip).*
